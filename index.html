@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A personal chess portfolio, game archive and training hub.">
+  <title>ChessHub — My Chess Journey</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- chess.js 0.10.3 exposes the global Chess constructor expected by this project. -->
+  <!-- The service worker caches this file after the first successful online visit. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="overview"><span class="brand-mark">♞</span><span>CHESS<span class="brand-muted">HUB</span></span></a>
+      <div class="profile-mini">
+        <div class="avatar">♟</div>
+        <div><strong>My Chess Profile</strong><small>Player dashboard</small></div>
+      </div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="overview"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-view="games"><span>♜</span> My Games</button>
+        <button class="nav-link" data-view="results"><span>🏆</span> Tournament Results</button>
+        <button class="nav-link" data-view="puzzles"><span>♟</span> Daily Puzzles</button>
+        <button class="nav-link" data-view="gallery"><span>▧</span> Photo Gallery</button>
+        <button class="nav-link" data-view="videos"><span>▷</span> Videos</button>
+        <button class="nav-link" data-view="about"><span>◎</span> About Me</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="live-dot"></span> Personal chess archive
+        <small>Version 1.4 · SVG chess pieces</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL CHESS PORTFOLIO</div><h1 id="page-title">Overview</h1></div>
+        <button class="primary-btn" id="add-button"><span>＋</span> Add content</button>
+      </header>
+
+      <section id="view-overview" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">WELCOME TO MY CHESS WORLD</div>
+            <h2>Every game tells<br><em>a story.</em></h2>
+            <p>A home for my chess games, tournament journey, photographs and daily challenges.</p>
+            <button class="light-btn" data-go="games">Explore my games <span>→</span></button>
+          </div>
+          <div class="hero-piece" aria-hidden="true">♞</div>
+          <div class="hero-coordinate">64 SQUARES · ONE JOURNEY</div>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><span class="stat-icon">♜</span><span class="stat-label">GAMES ARCHIVED</span><strong id="stat-games">0</strong><small>Recorded games</small></article>
+          <article class="stat-card"><span class="stat-icon">🏆</span><span class="stat-label">TOURNAMENTS</span><strong id="stat-results">0</strong><small>Results recorded</small></article>
+          <article class="stat-card"><span class="stat-icon">♟</span><span class="stat-label">PUZZLES</span><strong id="stat-puzzles">0</strong><small>Training positions</small></article>
+          <article class="stat-card"><span class="stat-icon">▧</span><span class="stat-label">MEMORIES</span><strong id="stat-media">0</strong><small>Photos and videos</small></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR ARCHIVE</div><h2>Recently added</h2></div><button class="text-btn" data-go="games">View games →</button></div>
+        <div id="recent-list" class="content-list empty-state">Your latest chess records will appear here. Use <b>＋ Add content</b> to get started.</div>
+      </section>
+
+      <section id="view-games" class="view">
+        <div class="section-heading"><div><div class="eyebrow">GAME ARCHIVE</div><h2>My Games</h2><p>Keep your games, opponents, results and PGN records together.</p></div><button class="primary-btn" data-add="game">＋ Add game</button></div>
+        <div id="games-list" class="card-grid"></div>
+      </section>
+
+      <section id="view-results" class="view">
+        <div class="section-heading"><div><div class="eyebrow">COMPETITIVE JOURNEY</div><h2>Tournament Results</h2><p>Record events, scores, positions and achievements.</p></div><button class="primary-btn" data-add="result">＋ Add result</button></div>
+        <div id="results-list" class="content-list"></div>
+      </section>
+
+      <section id="view-puzzles" class="view">
+        <div class="section-heading"><div><div class="eyebrow">TACTICAL TRAINING</div><h2>Daily Puzzles</h2><p>Save positions and revisit them for practice.</p></div><button class="primary-btn" data-add="puzzle">＋ Add puzzle</button></div>
+        <div id="puzzles-list" class="card-grid"></div>
+      </section>
+
+      <section id="view-gallery" class="view">
+        <div class="section-heading"><div><div class="eyebrow">CHESS MEMORIES</div><h2>Photo Gallery</h2><p>Tournaments, trophies, teammates and memorable moments.</p></div><button class="primary-btn" data-add="photo">＋ Add photo</button></div>
+        <div id="gallery-list" class="media-grid"></div>
+      </section>
+
+      <section id="view-videos" class="view">
+        <div class="section-heading"><div><div class="eyebrow">WATCH & LEARN</div><h2>Videos</h2><p>Add a video link or a small video file to your archive.</p></div><button class="primary-btn" data-add="video">＋ Add video</button></div>
+        <div id="videos-list" class="card-grid"></div>
+      </section>
+
+      <section id="view-about" class="view">
+        <div class="section-heading"><div><div class="eyebrow">PLAYER PROFILE</div><h2>About Me</h2><p>Your chess identity and story.</p></div><button class="secondary-btn" id="edit-profile">Edit profile</button></div>
+        <div class="about-panel"><div class="about-avatar">♞</div><div><h2 id="about-name">My Chess Profile</h2><p id="about-bio">Add a short biography, your chess goals and the events you have played.</p><div class="tag-row"><span>Chess player</span><span>Game archive</span><span>Continuous improvement</span></div></div></div>
+      </section>
+
+      <footer>CHESSHUB <span>·</span> A personal archive for the love of the game.</footer>
+    </main>
+  </div>
+
+  <dialog id="content-dialog">
+    <form id="content-form" method="dialog">
+      <div class="modal-head"><div><div class="eyebrow">CONTENT MANAGER</div><h2 id="modal-title">Add content</h2></div><button type="button" class="close-btn" id="close-dialog" aria-label="Close">×</button></div>
+      <div id="form-fields" class="form-fields"></div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancel-dialog">Cancel</button><button type="submit" class="primary-btn">Save content</button></div>
+      <p class="form-note">Prototype note: content is saved in this browser on this device, not online yet.</p>
+    </form>
+  </dialog>
+
+  <dialog id="replay-dialog">
+    <div class="modal-head"><div><div class="eyebrow">GAME REPLAY</div><h2 id="replay-title">Game</h2></div><button type="button" class="close-btn" id="close-replay">×</button></div>
+    <div class="replay-layout"><div id="replay-board" class="chessboard" aria-label="Interactive chessboard"></div><div class="replay-side"><div id="replay-status" class="status-box">Starting position</div><div class="replay-controls"><button class="secondary-btn" id="replay-start">|‹</button><button class="secondary-btn" id="replay-back">‹</button><button class="secondary-btn" id="replay-next">›</button><button class="secondary-btn" id="replay-end">›|</button></div><div id="replay-moves" class="move-list">Moves will appear here.</div></div></div>
+    <p class="form-note">Use the arrows to step through the saved PGN. The board displays the position after each move.</p>
+  </dialog>
+
+  <div id="toast" role="status" class="toast"></div>
+</body>
+</html>
